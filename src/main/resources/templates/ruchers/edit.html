@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Modifier le rucher</title>
+    <link rel="stylesheet" type="text/css" href="/ruchers.css" />
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-title">Mon Rucher</div>
+    <a class="active" th:href="@{/ruchers}"><i>🏠</i>Ruchers</a>
+    <a th:href="@{/ruches/{id}(id=${rucher.id})}"><i>🐝</i>Ruches</a>
+</div>
+
+<div class="dashboard-content">
+    <h1>Modifier le rucher</h1>
+
+    <form class="form-card" th:action="@{/ruchers/update/{id}(id=${rucher.id})}" th:object="${rucher}" method="post">
+        <input type="hidden" th:field="*{id}" />
+
+        <label for="adresse">Adresse :</label>
+        <input type="text" id="adresse" th:field="*{adresse}" required />
+
+        <label for="description">Description :</label>
+        <textarea id="description" th:field="*{description}" rows="4"></textarea>
+
+        <button type="submit">Mettre à jour</button>
+    </form>
+
+    <br/>
+    <a class="add-button" th:href="@{/ruchers}">Retour à la liste des ruchers</a>
+</div>
+<script>
+    $(document).ready(function() {
+        const geoapify_API_KEY = "1b0ca654aba04c6e82a6c2708c099f41"; // Remplace par ta clé API Geoapify
+        let marker; // Déclare une variable pour le marqueur (si il existe déjà)
+
+        // Lorsque l'utilisateur tape dans le champ d'adresse
+        $('#adresse').on('input', function() {
+            var query = $(this).val();
+            if (query.length > 3) {  // Lancer la recherche après 3 caractères
+                $.ajax({
+                    url: `https://api.geoapify.com/v1/geocode/autocomplete?text=${encodeURIComponent(query)}&limit=5&apiKey=${geoapify_API_KEY}&language=fr`,
+                    type: 'GET',
+                    success: function(data) {
+                        var suggestions = data.features.map(function(item) {
+                            return item.properties.formatted; // Utilise l'adresse formatée de Geoapify
+                        });
+                        showSuggestions(suggestions, data.features); // Afficher les suggestions
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Erreur API Geoapify:", error);
+                        clearSuggestions(); // En cas d'erreur, effacer les suggestions
+                    }
+                });
+            } else {
+                clearSuggestions(); // Effacer les suggestions si moins de 3 caractères
+            }
+        });
+
+        // Fonction pour afficher les suggestions sous le champ adresse
+        function showSuggestions(suggestions, features) {
+            clearSuggestions(); // Supprimer les anciennes suggestions
+            var suggestionList = $('<ul class="suggestions"></ul>');
+            suggestions.forEach(function(suggestion, index) {
+                var suggestionItem = $('<li class="suggestion-item"></li>').text(suggestion);
+                suggestionItem.on('click', function() {
+                    $('#adresse').val(suggestion);  // Remplir le champ adresse avec la suggestion choisie
+                    clearSuggestions();  // Effacer les suggestions après sélection
+                    var lat = features[index].geometry.coordinates[1]; // Récupérer latitude
+                    var lon = features[index].geometry.coordinates[0]; // Récupérer longitude
+                    updateMap(lat, lon); // Mettre à jour la carte avec le marqueur
+                });
+                suggestionList.append(suggestionItem);
+            });
+            $('#adresse').after(suggestionList);  // Ajouter les suggestions sous le champ adresse
+        }
+
+        // Efface les anciennes suggestions
+        function clearSuggestions() {
+            $('.suggestions').remove();
+        }
+
+        // Fonction pour mettre à jour la carte avec le marqueur
+        function updateMap(lat, lon) {
+            // Si le marqueur existe déjà, on le déplace
+            if (marker) {
+                marker.setLatLng([lat, lon]); // Déplacer le marqueur à la nouvelle position
+            } else {
+                // Si le marqueur n'existe pas, on l'ajoute
+                marker = L.marker([lat, lon]).addTo(map); // map est la variable de la carte Leaflet déjà initialisée
+            }
+
+            // Centrer la carte sur la nouvelle position
+            map.setView([lat, lon], 13); // 13 est le niveau de zoom
+        }
+    });
+</script>
+
+</body>
+</html>

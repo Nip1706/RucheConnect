@@ -1,0 +1,450 @@
+/*
+    Created on : 7 juil. 2025, 10:37:29
+    Author     : payagalage
+*/
+
+/* Variables CSS réutilisées */
+:root {
+    --bg-color: #1a1a2e;
+    --card-bg-color: #1f283a;
+    --text-color-light: #e0e0e0;
+    --text-color-dark: #8c9cb1;
+    --input-border-color: #3b4c5c;
+    --button-bg-color: #4a86e8;
+    --button-hover-bg-color: #3a72d0;
+    --link-color: #6a9ee8;
+    --error-color: #ff6347;
+}
+
+/* Style général */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color-light);
+    margin: 0;
+    padding: 40px;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Titre principal */
+h1 {
+    text-align: center;
+    color: var(--link-color);
+    margin-bottom: 30px;
+}
+
+/* Boutons / Liens d'action */
+a {
+    color: white;
+    padding: 10px 16px;
+    margin: 5px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    display: inline-block;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+a:hover {
+    background-color: var(--button-hover-bg-color);
+    transform: translateY(-2px);
+}
+
+/* Tableau des ruches */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--input-border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--input-border-color);
+    text-align: left;
+}
+
+th, td, a {
+   background-color: var(--card-bg-color);
+}
+
+th {
+    background-color: #2b3a4a;
+    color: var(--text-color-light);
+    font-weight: 600;
+}
+
+td {
+    color: var(--text-color-dark);
+}
+
+/* Liens dans la colonne "Actions" */
+td a {
+    font-size: 0.9em;
+    margin-right: 6px;
+    padding: 6px 10px;
+}
+
+/* === SIDEBAR === */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100%;
+    background-color: var(--card-bg-color);
+    padding: 30px 20px;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-title {
+    color: var(--link-color);
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    color: var(--text-color-light);
+    text-decoration: none;
+    padding: 12px 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar a:hover {
+    background-color: transparent;
+}
+
+.sidebar a.active {
+    background-color: var(--button-bg-color);
+    color: white;
+    font-weight: bold;
+}
+
+.sidebar a i {
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Décalage du contenu à droite de la sidebar */
+.dashboard-content {
+    margin-left: 240px;
+    padding: 40px;
+}
+
+.add-button {
+    background-color: var(--button-bg-color);
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+.add-button:hover {
+    background-color: var(--button-hover-bg-color);
+    transform: translateY(-2px);
+}
+
+/* ... (votre code CSS existant) ... */
+
+/* Container des cartes */
+.cards-container {
+    display: grid;
+    /* Utilisation de repeat(auto-fit, minmax(280px, 1fr)) pour un affichage plus réactif */
+    /* Chaque colonne aura une largeur minimale de 280px et s'adaptera au conteneur */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    /* Ajout pour centrer le conteneur des cartes */
+    justify-content: center; /* Centre les éléments si l'espace le permet */
+    align-items: start; /* Aligne les éléments en haut */
+}
+
+/* Style général de chaque carte */
+.card {
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--input-border-color);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+    display: flex; /* Utilisation de flexbox pour aligner le contenu des cartes */
+    flex-direction: column; /* Organise les éléments en colonne */
+}
+
+/* Effet de hover sur la carte */
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card h2 {
+    color: var(--text-color-light);
+    margin-top: 0;
+    font-size: 1.2em;
+    text-align: center; /* Centre le titre de la carte */
+    margin-bottom: 15px; /* Ajoute un peu d'espace sous le titre */
+}
+
+/* Style de la ligne de cartes (Température et Humidité) */
+.card-row {
+    display: flex;
+    justify-content: space-around; /* Distribue l'espace également autour des éléments */
+    gap: 15px; /* Augmente légèrement l'espace entre les deux cartes d'info */
+    margin-top: 10px;
+    flex-grow: 1; /* Permet à la ligne de prendre l'espace disponible */
+}
+
+
+/* Carte individuelle (Température ou Humidité) */
+.card-info {
+    flex: 1; /* Permet aux deux cartes de prendre la même largeur disponible */
+    background-color: #2b3a4a;
+    padding: 15px 10px; /* Ajuste le padding pour un meilleur espacement */
+    border-radius: 8px;
+    text-align: center;
+    box-sizing: border-box;
+    display: flex; /* Utilisation de flexbox pour centrer le contenu verticalement */
+    flex-direction: column;
+    justify-content: center; /* Centre verticalement le contenu */
+    align-items: center; /* Centre horizontalement le contenu */
+    min-height: 80px; /* Ajoute une hauteur minimale pour uniformiser si le contenu varie */
+}
+
+
+/* Titre dans les cartes de température et humidité */
+.card-info h3 {
+    color: var(--text-color-light);
+    font-size: 1em; /* Légèrement réduit pour un meilleur ajustement */
+    margin-bottom: 8px; /* Ajuste la marge */
+}
+
+/* Valeur de la température ou de l'humidité */
+.card-info p {
+    font-size: 1.3em; /* Légèrement augmenté pour la visibilité */
+    color: var(--text-color-dark);
+    font-weight: bold; /* Rend la valeur plus lisible */
+    margin: 0; /* Supprime les marges par défaut des paragraphes */
+}
+
+/* Actions (Modifier / Supprimer) */
+.card-actions {
+    margin-top: 20px; /* Augmente la marge supérieure pour séparer des infos */
+    display: flex; /* Utilisation de flexbox pour aligner les boutons */
+    justify-content: center; /* Centre les boutons horizontalement */
+    gap: 10px; /* Ajoute un espace entre les boutons */
+}
+
+.card-actions a {
+    background-color: var(--button-bg-color);
+    color: white;
+    /* margin-right: 10px; Remplacé par gap sur le parent */
+    font-size: 0.9em;
+    padding: 10px 14px; /* Ajuste le padding des boutons */
+    border-radius: 6px; /* Adoucit les coins des boutons */
+    text-decoration: none;
+    flex-shrink: 0; /* Empêche les boutons de rétrécir */
+}
+
+.card-actions a:hover {
+    background-color: var(--button-hover-bg-color);
+}
+
+/* Ajout pour centrer le titre "Ruches du rucher Verstappen" */
+.dashboard-content h1 {
+    text-align: center;
+}
+
+/* Conteneur principal du contenu pour aider au centrage des cartes */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centre horizontalement le contenu */
+    margin-left: 240px; /* Décalage pour la sidebar */
+    padding: 40px;
+    width: calc(100% - 240px); /* Ajuste la largeur pour éviter le débordement */
+    box-sizing: border-box;
+}
+
+/* Media Queries pour la réactivité (optionnel mais recommandé) */
+@media (max-width: 1200px) {
+    .cards-container {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        box-shadow: none;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 15px 0;
+    }
+
+    .sidebar-title {
+        display: none;
+    }
+
+    .sidebar a {
+        padding: 8px 10px;
+        margin-bottom: 0;
+        font-size: 0.9em;
+    }
+
+    .sidebar a i {
+        margin-right: 5px;
+    }
+
+    .dashboard-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .cards-container {
+        grid-template-columns: 1fr; /* Une seule colonne sur petits écrans */
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .card-info {
+        padding: 10px 5px;
+    }
+}
+
+.form-card {
+    background-color: var(--card-bg-color);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.form-card label {
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: var(--text-color-light);
+}
+
+.form-card input[type="text"] {
+    padding: 10px;
+    border: 1px solid var(--input-border-color);
+    border-radius: 6px;
+    background-color: #2b3a4a;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.form-card button {
+    background-color: var(--button-bg-color);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-card button:hover {
+    background-color: var(--button-hover-bg-color);
+}
+
+.form-card {
+    background-color: var(--card-bg-color);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.form-card label {
+    margin: 10px 0 6px;
+    font-weight: 500;
+    color: var(--text-color-light);
+}
+
+.form-card input[type="text"],
+.form-card textarea {
+    padding: 10px;
+    border: 1px solid var(--input-border-color);
+    border-radius: 6px;
+    background-color: #2b3a4a;
+    color: white;
+    margin-bottom: 20px;
+    resize: vertical;
+}
+
+.form-card button {
+    background-color: var(--button-bg-color);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-card button:hover {
+    background-color: var(--button-hover-bg-color);
+}
+
+.alert-icon {
+    color: red;
+    margin-left: 10px;
+    font-size: 1em;
+}
+        
+.intervention-icon {
+            color: gold;
+            margin-left: 8px;
+            font-size: 1.1em;
+        }
+        
+.temp-icon,
+.humidity-icon {
+    color: red;
+    margin-right: 6px;
+    font-size: 1.1em;
+}
+
+.alert-icon {
+    color: red;
+    margin-left: 10px;
+    font-size: 1.1em;
+}
+
+.intervention-icon {
+    color: gold;
+    margin-left: 8px;
+    font-size: 1.1em;
+}
+

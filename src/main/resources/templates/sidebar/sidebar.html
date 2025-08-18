@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <nav class="sidebar" th:fragment="sidebar">
+        <div class="sidebar-title">Ruches App</div>
+
+        <a th:href="@{/dashboard}"
+           th:classappend="${activePage == 'dashboard'} ? ' active'">
+            <i class="fas fa-binoculars"></i> Vue d'ensemble
+        </a>
+
+        <a th:href="@{/ruchers}"
+           th:classappend="${activePage == 'ruchers'} ? ' active'">
+            <i class="fas fa-map-marker-alt"></i> Ruchers
+        </a>
+
+        <a th:href="@{/settings}"
+           th:classappend="${activePage == 'parametres'} ? ' active'">
+            <i class="fas fa-cog"></i> Paramètres
+        </a>
+
+        <!-- Lien de déconnexion -->
+        <a th:href="@{/logout}" class="btn-logout">
+            <i class="fas fa-sign-out-alt"></i> Se déconnecter
+        </a>
+    </nav>
+</body>
+</html>

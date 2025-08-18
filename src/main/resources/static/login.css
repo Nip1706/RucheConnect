@@ -1,0 +1,160 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 3 juil. 2025, 14:06:04
+    Author     : payagalage
+*/
+
+/* Variables CSS pour les couleurs */
+:root {
+    --bg-color: #1a1a2e; /* Arrière-plan sombre principal */
+    --card-bg-color: #1f283a; /* Fond de la carte/boîte de connexion */
+    --text-color-light: #e0e0e0; /* Texte clair */
+    --text-color-dark: #8c9cb1; /* Texte gris/bleu clair pour les labels */
+    --input-bg-color: #2b3a4a; /* Fond des champs de saisie */
+    --input-border-color: #3b4c5c; /* Bordure des champs de saisie */
+    --button-bg-color: #4a86e8; /* Bleu principal pour le bouton */
+    --button-hover-bg-color: #3a72d0; /* Bleu plus foncé au survol */
+    --link-color: #6a9ee8; /* Couleur des liens */
+    --error-color: #ff6347; /* Rouge pour les messages d'erreur */
+    --success-color: #4CAF50; /* Vert pour les messages de succès */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box; /* Inclure le padding dans la taille */
+}
+
+.container {
+    background-color: var(--card-bg-color);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+h2 {
+    color: var(--link-color); /* Bleu pour le titre */
+    margin-bottom: 30px;
+    font-size: 2em;
+    font-weight: 600;
+}
+
+.message {
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    font-size: 0.95em;
+    text-align: left;
+    word-wrap: break-word; /* Pour les longs messages */
+}
+
+.message.error {
+    background-color: rgba(255, 99, 71, 0.2); /* Rouge clair transparent */
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+}
+
+.message.success {
+    background-color: rgba(76, 175, 80, 0.2); /* Vert clair transparent */
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-color-dark);
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+.form-control {
+    width: calc(100% - 20px); /* Ajuster pour le padding */
+    padding: 12px 10px;
+    border: 1px solid var(--input-border-color);
+    border-radius: 8px;
+    background-color: var(--input-bg-color);
+    color: var(--text-color-light);
+    font-size: 1em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box; /* Important pour que width 100% inclue le padding */
+}
+
+.form-control:focus {
+    border-color: var(--link-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(74, 134, 232, 0.3); /* Ombre bleue légère */
+}
+
+.btn-primary {
+    width: 95%;
+    padding: 15px;
+    background-color: #64b5f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 10px; /* Espace après les champs */
+}
+
+.btn-primary:hover {
+    background-color: var(--button-hover-bg-color);
+    transform: translateY(-2px); /* Effet léger au survol */
+}
+
+.links-container {
+    margin-top: 25px;
+    font-size: 0.9em;
+}
+
+.links-container a {
+    color: var(--link-color);
+    text-decoration: none;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+.links-container a:hover {
+    text-decoration: underline;
+    color: var(--button-bg-color);
+}
+
+/* Nouvelle règle CSS pour la section de connexion */
+.login-container {
+    background-color: var(--card-bg-color); /* Couleur de fond de la carte */
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4); /* Ombre autour du conteneur */
+    width: 100%;
+    max-width: 400px;
+    margin: 20px auto; /* Centrer le formulaire sur la page */
+    border: 2px solid var(--input-border-color); /* Bordure autour de la carte */
+}
+.login-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+}

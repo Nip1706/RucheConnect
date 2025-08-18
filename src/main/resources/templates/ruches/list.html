@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Liste des Ruches</title>
+    <link rel="stylesheet" type="text/css" href="/ruches.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        .alert-icon {
+            color: red;
+            margin-left: 10px;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-title">Mon Rucher</div>
+    <a th:href="@{/ruchers}"><i>🏠</i>Ruchers</a>
+    <a class="active" th:href="@{/ruches/{id}(id=${rucherId})}"><i>🐝</i>Ruches</a>
+</div>
+
+<div class="dashboard-content">
+    <h1>Ruches du rucher [[${rucherNom}]]</h1>
+
+    <a class="add-button" th:href="@{/ruches/new/{id}(id=${rucherId})}">Ajouter une ruche</a>
+
+    <div class="cards-container">
+        <div class="cards-container">
+            <div class="card" th:each="ruche : ${ruches}">
+                <h2>
+                    <i class="fas fa-temperature-high temp-icon" title="Température"></i>
+                    <i class="fas fa-tint humidity-icon" title="Humidité"></i>
+                    <span th:text="${ruche.nom}">Nom de la ruche</span>
+                    <!-- Icône d’alerte FA -->
+                    <i class="fas fa-triangle-exclamation alert-icon" title="Anomalie détectée"></i>
+                    <i class="fas fa-tools intervention-icon" title="Intervention en cours ou nécessaire"></i>
+
+                </h2>
+
+                <div class="card-row">
+                    <div class="card-info">
+                        <h3>Température</h3>
+                        <p>25°C</p>
+                    </div>
+                    <div class="card-info">
+                        <h3>Humidité</h3>
+                        <p>60%</p>
+                    </div>
+                </div>
+
+                <div class="card-actions">
+                    <a th:href="@{/ruches/edit/{id}(id=${ruche.id})}">Modifier</a>
+                    <a th:href="@{/ruches/delete/{id}/{rucherId}(id=${ruche.id}, rucherId=${rucherId})}">Supprimer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <br/>
+    <a class="add-button" th:href="@{/ruchers}">Retour aux ruchers</a>
+</div>
+
+</body>
+</html>

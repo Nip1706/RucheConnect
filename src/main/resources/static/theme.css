@@ -1,0 +1,131 @@
+/* 🌙 THÈME SOMBRE — Basé sur ta charte graphique */
+
+body {
+    background-color: #1A1A2E;
+    color: #E0E0E0;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Contenu principal */
+.dashboard-content,
+.theme-toggle-container {
+    background-color: #1F283A;
+    color: #E0E0E0;
+    border-radius: 8px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.dashboard-content h1 {
+    color: #f5d205;
+    
+}
+
+/* Cartes météo */
+.weather-card {
+    background-color: #2B3A4A;
+    color: #8C9CB1;
+    border: 1px solid #3B4C5C;
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.05);
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+
+.weather-card p {
+    color: black;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: white;
+    color: #6A9EE8;
+    border-right: 1px solid #3B4C5C;
+    padding: 1rem;
+    height: 100vh;
+    position: fixed;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.sidebar-title {
+    color: #f5d205;
+}
+
+.sidebar a {
+    display: block;
+    color: #6A9EE8;
+    padding: 0.5rem 0;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.sidebar a.active,
+.sidebar a:hover {
+    color: #4A86E8;
+    font-weight: bold;
+}
+
+/* 🌞 THÈME CLAIR */
+
+body.light-mode {
+    background-color: white;
+    color: #111;
+}
+
+body.light-mode .dashboard-content
+ {
+    background-color: #ffffff;
+    color: #111;
+}
+
+body.light-mode .weather-info input {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--input-border-color);
+    background-color: #f9ea8f;
+    color: var(--text-color-light);
+    margin-right: 10px;
+}
+
+body.light-mode .theme-toggle-container {
+    background-color: #d9eefd;
+    color: #111;
+}
+
+body.light-mode .weather-card {
+    background-color: #f5f7fa;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+body.light-mode .sidebar {
+    background-color: white;
+    color: #333;
+    border-right: 1px solid #ccc;
+}
+
+body.light-mode .sidebar a {
+    color: black;
+}
+
+body.light-mode .sidebar a.active,
+body.light-mode .sidebar a:hover {
+    color: #2B3A4A;
+    font-weight: bold;
+    background-color: #ebe09e;
+}
+
+/* Boutons */
+.btn-primary {
+    background-color: #4A86E8;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #3b6fcc;
+}

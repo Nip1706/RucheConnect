@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Modifier Ruche</title>
+    <link rel="stylesheet" type="text/css" href="/ruches.css" />
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-title">Mon Rucher</div>
+    <a th:href="@{/ruchers}"><i>🏠</i>Ruchers</a>
+    <a class="active" th:href="@{/ruches/{id}(id=${ruche.rucherId})}"><i>🐝</i>Ruches</a>
+</div>
+
+<div class="dashboard-content">
+    <h1>Modifier la ruche</h1>
+
+    <form class="form-card" th:action="@{/ruches/update/{id}(id=${ruche.id})}" th:object="${ruche}" method="post">
+        <input type="hidden" th:field="*{rucherId}" />
+        
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" th:field="*{nom}" required />
+
+        <button type="submit">Mettre à jour</button>
+    </form>
+
+    <br/>
+    <a class="add-button" th:href="@{/ruches/{rucherId}(rucherId=${ruche.rucherId})}">Retour</a>
+</div>
+
+</body>
+</html>
