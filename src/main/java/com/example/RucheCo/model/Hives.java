@@ -1,14 +1,14 @@
 package com.example.RucheCo.model;
 
-public class Ruche {
+public class Hives {
     private String id;
     private String nom; // Facultatif, pour identifier facilement la ruche
     private String rucherId; // ID du rucher auquel appartient cette ruche
 
-    public Ruche() {
+    public Hives() {
     }
 
-    public Ruche(String id, String nom, String rucherId) {
+    public Hives(String id, String nom, String rucherId) {
         this.id = id;
         this.nom = nom;
         this.rucherId = rucherId;

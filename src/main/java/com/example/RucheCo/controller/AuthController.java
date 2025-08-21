@@ -1,7 +1,7 @@
 package com.example.RucheCo.controller;
 
-import com.example.RucheCo.model.Apiculteur;
-import com.example.RucheCo.service.ApiculteurService;
+import com.example.RucheCo.model.Beekeepers;
+import com.example.RucheCo.service.BeekeepersService;
 import com.google.firebase.ErrorCode;
 import com.google.firebase.auth.FirebaseAuthException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,21 +18,21 @@ import java.util.concurrent.ExecutionException;
 @Controller
 public class AuthController {
 
-    private final ApiculteurService apiculteurService;
+    private final BeekeepersService apiculteurService;
 
     @Autowired
-    public AuthController(ApiculteurService apiculteurService) {
+    public AuthController(BeekeepersService apiculteurService) {
         this.apiculteurService = apiculteurService;
     }
 
     @GetMapping("/register")
     public String registerForm(Model model) {
-        model.addAttribute("apiculteur", new Apiculteur());
+        model.addAttribute("apiculteur", new Beekeepers());
         return "register";
     }
 
     @PostMapping("/register")
-    public String registerApiculteur(@ModelAttribute("apiculteur") Apiculteur apiculteur,
+    public String registerApiculteur(@ModelAttribute("apiculteur") Beekeepers apiculteur,
                                     @RequestParam String password,
                                     RedirectAttributes redirectAttributes) {
         try {

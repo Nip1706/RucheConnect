@@ -1,6 +1,6 @@
 package com.example.RucheCo.service;
 
-import com.example.RucheCo.model.Apiculteur;
+import com.example.RucheCo.model.Beekeepers;
 import com.google.firebase.FirebaseApp; // Pour obtenir l'instance de FirebaseDatabase
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthException;
@@ -15,17 +15,17 @@ import org.springframework.stereotype.Service;
 import java.util.concurrent.CompletableFuture;
 
 @Service
-public class ApiculteurService {
+public class BeekeepersService {
 
-    private static final Logger logger = LoggerFactory.getLogger(ApiculteurService.class);
+    private static final Logger logger = LoggerFactory.getLogger(BeekeepersService.class);
     private final FirebaseAuth firebaseAuth;
     private final DatabaseReference apiculteursRef; // Référence pour les données des apiculteurs dans RTDB
 
     @Autowired
-    public ApiculteurService(FirebaseApp firebaseApp) { // Injectez FirebaseApp pour obtenir FirebaseAuth et FirebaseDatabase
+    public BeekeepersService(FirebaseApp firebaseApp) { // Injectez FirebaseApp pour obtenir FirebaseAuth et FirebaseDatabase
         this.firebaseAuth = FirebaseAuth.getInstance(firebaseApp);
         FirebaseDatabase database = FirebaseDatabase.getInstance(firebaseApp);
-        this.apiculteursRef = database.getReference("apiculteurs"); // Nœud pour stocker les détails des apiculteurs
+        this.apiculteursRef = database.getReference("beekeepers"); // Nœud pour stocker les détails des apiculteurs
         logger.info("ApiculteurService initialized with FirebaseAuth and Realtime Database reference.");
     }
 
@@ -35,8 +35,8 @@ public class ApiculteurService {
      * @param password Le mot de passe de l'utilisateur pour l'authentification Firebase.
      * @return CompletableFuture<Apiculteur> qui contient l'objet Apiculteur créé si l'opération réussit.
      */
-    public CompletableFuture<Apiculteur> registerApiculteur(Apiculteur apiculteur, String password) {
-        CompletableFuture<Apiculteur> future = new CompletableFuture<>();
+    public CompletableFuture<Beekeepers> registerApiculteur(Beekeepers apiculteur, String password) {
+        CompletableFuture<Beekeepers> future = new CompletableFuture<>();
 
         // 1. Créer l'utilisateur dans Firebase Authentication
         UserRecord.CreateRequest request = new UserRecord.CreateRequest()
@@ -76,12 +76,12 @@ public class ApiculteurService {
      * @param uid L'UID de l'apiculteur.
      * @return CompletableFuture<Apiculteur> contenant l'Apiculteur ou null si non trouvé.
      */
-    public CompletableFuture<Apiculteur> getApiculteurDetails(String uid) {
-        CompletableFuture<Apiculteur> future = new CompletableFuture<>();
+    public CompletableFuture<Beekeepers> getApiculteurDetails(String uid) {
+        CompletableFuture<Beekeepers> future = new CompletableFuture<>();
         apiculteursRef.child(uid).addListenerForSingleValueEvent(new com.google.firebase.database.ValueEventListener() {
             @Override
             public void onDataChange(com.google.firebase.database.DataSnapshot dataSnapshot) {
-                Apiculteur apiculteur = dataSnapshot.getValue(Apiculteur.class);
+                Beekeepers apiculteur = dataSnapshot.getValue(Beekeepers.class);
                 if (apiculteur != null) {
                     apiculteur.setId(dataSnapshot.getKey()); // Assurez-vous que l'ID est bien l'UID Firebase
                     future.complete(apiculteur);

@@ -16,35 +16,40 @@
     <div class="dashboard-content">
         <h1>Ajouter un nouveau Rucher</h1>
 
-        <form th:action="@{/ruchers/save}" th:object="${rucher}" method="post">
-            <div class="form-group">
-                <label for="nom">Nom du Rucher :</label>
-                <input type="text" id="nom" th:field="*{nom}" class="form-control" required />
-            </div>
-
-            <div class="form-group">
-                <label for="adresse">Adresse :</label>
-                <input type="text" id="adresse" th:field="*{adresse}" class="form-control" />
-                <input type="hidden" id="latitude" th:field="*{latitude}" />
-                <input type="hidden" id="longitude" th:field="*{longitude}" />
-            </div>
-
-            <div class="form-group">
-                <label for="description">Description :</label>
-                <textarea id="description" th:field="*{description}" class="form-control"></textarea>
-            </div>
-
-            <button type="submit" class="btn-primary">Enregistrer</button>
-        </form>
-
-        <div class="back-link">
-            <a th:href="@{/ruchers}">Retour à la liste des ruchers</a>
-        </div>
+        <form th:action="@{/apiaries/save}" th:object="${apiary}" method="post">
+    <div class="form-group">
+        <label for="name">Nom du rucher :</label>
+        <input type="text" id="name" th:field="*{name}" class="form-control" required />
     </div>
+
+    <div class="form-group">
+        <label for="location">Adresse :</label>
+        <input type="text" id="location" th:field="*{location}" class="form-control" />
+        <input type="hidden" id="latitude" th:field="*{latitude}" />
+        <input type="hidden" id="longitude" th:field="*{longitude}" />
+    </div>
+
+    <div class="form-group">
+        <label for="description">Description :</label>
+        <textarea id="description" th:field="*{description}" class="form-control"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="hiveCount">Number of Hives :</label>
+        <input type="number" id="hiveCount" th:field="*{hiveCount}" class="form-control" min="0" />
+    </div>
+
+    <button type="submit" class="btn-primary">Enregistrer</button>
+</form>
+
+<div class="back-link">
+    <a th:href="@{/apiaries}">Back to Apiaries List</a>
+</div>
+
 
     <script>
         $(document).ready(function () {
-            $('#adresse').on('input', function () {
+            $('#location').on('input', function () {
                 const query = $(this).val();
                 if (query.length > 3) {
                     $.ajax({
@@ -74,12 +79,12 @@
 
                         $('#latitude').val(lat);
                         $('#longitude').val(lon);
-                        $('#adresse').val(suggestion);
+                        $('#location').val(suggestion);
                         clearSuggestions();
                     });
                     suggestionList.append(suggestionItem);
                 });
-                $('#adresse').after(suggestionList);
+                $('#location').after(suggestionList);
             }
 
             function clearSuggestions() {

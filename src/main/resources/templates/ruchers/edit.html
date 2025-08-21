@@ -17,17 +17,18 @@
 <div class="dashboard-content">
     <h1>Modifier le rucher</h1>
 
-    <form class="form-card" th:action="@{/ruchers/update/{id}(id=${rucher.id})}" th:object="${rucher}" method="post">
-        <input type="hidden" th:field="*{id}" />
+    <form class="form-card" th:action="@{/apiaries/update/{id}(id=${rucher.id})}" th:object="${rucher}" method="post">
+    <input type="hidden" th:field="*{id}" />
 
-        <label for="adresse">Adresse :</label>
-        <input type="text" id="adresse" th:field="*{adresse}" required />
+    <label for="adresse">Adresse :</label>
+    <input type="text" id="adresse" th:field="*{adresse}" required />
 
-        <label for="description">Description :</label>
-        <textarea id="description" th:field="*{description}" rows="4"></textarea>
+    <label for="description">Description :</label>
+    <textarea id="description" th:field="*{description}" rows="4"></textarea>
 
-        <button type="submit">Mettre à jour</button>
-    </form>
+    <button type="submit">Mettre à jour</button>
+</form>
+
 
     <br/>
     <a class="add-button" th:href="@{/ruchers}">Retour à la liste des ruchers</a>

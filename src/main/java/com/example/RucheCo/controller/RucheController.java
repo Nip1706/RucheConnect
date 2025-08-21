@@ -3,9 +3,9 @@ package com.example.RucheCo.controller;
 import com.example.RucheCo.service.RucheService;
 
 
-import com.example.RucheCo.model.Ruche;
-import com.example.RucheCo.model.Rucher;
-import com.example.RucheCo.service.RucherService;
+import com.example.RucheCo.model.Hives;
+import com.example.RucheCo.model.Apiaries;
+import com.example.RucheCo.service.ApiariesService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -24,12 +24,12 @@ public class RucheController {
     private RucheService rucheService;
     
     @Autowired
-private RucherService rucherService;
+private ApiariesService rucherService;
 
     
     @GetMapping("/new/{id}")
 public String newRucheForm(@PathVariable("id") String id, Model model) {
-    Ruche ruche = new Ruche();
+    Hives ruche = new Hives();
     ruche.setRucherId(id);
     model.addAttribute("ruche", ruche);
     return "ruches/new";
@@ -41,32 +41,32 @@ public String newRucheForm(@PathVariable("id") String id, Model model) {
 public String listRuches(@PathVariable String rucherId, Model model) throws Exception {
     model.addAttribute("ruches", rucheService.getRuchesByRucherId(rucherId).get());
     model.addAttribute("rucherId", rucherId);
-    model.addAttribute("ruche", new Ruche(null, null, rucherId));
+    model.addAttribute("ruche", new Hives(null, null, rucherId));
 
     // 💡 Nouvelle ligne : récupérer le rucher pour obtenir son nom
-    Rucher rucher = rucherService.getRucher(rucherId).get();
-    model.addAttribute("rucherNom", rucher.getNom()); // utilisé dans le <h1>
+    Apiaries rucher = rucherService.getApiary(rucherId).get();
+    model.addAttribute("rucherNom", rucher.getName()); // utilisé dans le <h1>
 
     return "ruches/list";
 }
 
 
     @PostMapping("/add")
-    public String addRuche(@ModelAttribute Ruche ruche) throws Exception {
+    public String addRuche(@ModelAttribute Hives ruche) throws Exception {
         rucheService.createRuche(ruche).get();
         return "redirect:/ruches/" + ruche.getRucherId();
     }
 
     @GetMapping("/edit/{id}")
     public String editRucheForm(@PathVariable String id, Model model) throws Exception {
-        Ruche ruche = rucheService.getRuche(id).get();
+        Hives ruche = rucheService.getRuche(id).get();
         model.addAttribute("ruche", ruche);
         model.addAttribute("rucherId", ruche.getRucherId());
         return "ruches/edit";
     }
 
     @PostMapping("/update/{id}")
-    public String updateRuche(@PathVariable String id, @ModelAttribute Ruche ruche) throws Exception {
+    public String updateRuche(@PathVariable String id, @ModelAttribute Hives ruche) throws Exception {
         rucheService.updateRuche(id, ruche).get();
         return "redirect:/ruches/" + ruche.getRucherId();
     }

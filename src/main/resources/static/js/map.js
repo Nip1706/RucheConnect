@@ -1,9 +1,3 @@
-/* 
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Other/javascript.js to edit this template
- */
-
-
 document.addEventListener('DOMContentLoaded', function () {
     const map = L.map('map').setView([48.8566, 2.3522], 6); // Centré sur la France
 
@@ -18,18 +12,23 @@ document.addEventListener('DOMContentLoaded', function () {
         popupAnchor: [0, -38]
     });
 
-    fetch("/ruchers/api")
+    fetch("/apiaries/api") // endpoint mis à jour
         .then(response => response.json())
-        .then(ruchers => {
-            console.log("Ruchers chargés :", ruchers);
-            ruchers.forEach(rucher => {
-                if (rucher.latitude && rucher.longitude) {
-                    const marker = L.marker([rucher.latitude, rucher.longitude], { icon: rucheIcon }).addTo(map);
-                    marker.bindPopup(`<strong>${rucher.nom}</strong><br>${rucher.adresse}<br>${rucher.description || ''}<br>Nombre de ruches : ${rucher.ruches ? rucher.ruches.length : 0}`);
+        .then(apiaries => {
+            console.log("Apiaries chargés :", apiaries);
+            apiaries.forEach(apiary => {
+                if (apiary.latitude && apiary.longitude) {
+                    const marker = L.marker([apiary.latitude, apiary.longitude], { icon: rucheIcon }).addTo(map);
+                    marker.bindPopup(`
+                        <strong>${apiary.name}</strong><br>
+                        ${apiary.location}<br>
+                        ${apiary.description || ''}<br>
+                        Nombre de ruches : ${apiary.hiveCount || 0}
+                    `);
                 }
             });
         })
         .catch(error => {
-            console.error("Erreur lors du chargement des ruchers :", error);
+            console.error("Erreur lors du chargement des apiaries :", error);
         });
 });

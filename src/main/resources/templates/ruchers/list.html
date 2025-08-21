@@ -5,13 +5,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <title>RucheCo</title>
     <script type="module">
-        // Import the functions you need from the SDKs you need
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, getIdToken } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-        // TODO: Add SDKs for Firebase products that you want to use
-        // https://firebase.google.com/docs/web/setup#available-libraries
+        import { getAuth } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
-        // Your web app's Firebase configuration
         const firebaseConfig = {
             apiKey: "AIzaSyCKoPWA6g8wnIgWziWilyO8Hn6B172kCcQ",
             authDomain: "rc-firebase-8a2e2.firebaseapp.com",
@@ -22,11 +18,8 @@
             appId: "1:518174893986:web:0d6a8025ccee5ddbfbf4fb"
         };
 
-        // Initialize Firebase
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
-
-        // Export auth instance so it can be used in other scripts
         window.firebaseAuth = auth;
     </script>
 </head>
@@ -38,36 +31,34 @@
 
 <!-- Contenu principal -->
 <main class="dashboard-content">
-    <h1>Liste des ruchers</h1>
-    <a th:href="@{/ruchers/new}" class="btn-primary">Ajouter un nouveau rucher</a>
+    <h1>Liste des apiaries</h1>
+    <a th:href="@{/apiaries/new}" class="btn-primary">Ajouter un nouvel apiary</a>
     <br/><br/>
 
     <div class="ruchers-grid">
-    <div class="rucher-card" th:each="rucher : ${ruchers}">
-        <h2 th:text="${rucher.nom}">Nom du rucher</h2> <!-- Affichage du nom ici -->
-        <p><strong>Adresse :</strong> <span th:text="${rucher.adresse}">Adresse</span></p>
-        <p><strong>Description :</strong> <span th:text="${rucher.description}">Description</span></p>
-        <div class="card-actions">
-            <a th:href="@{/ruchers/edit/{id}(id=${rucher.id})}">Modifier</a>
-            <a th:href="@{/ruches/{id}(id=${rucher.id})}">Voir les ruches</a>
-            <a th:href="@{/ruches/new/{rucherId}(rucherId=${rucher.id})}">Ajouter des ruches</a>
-            <a th:href="@{/ruchers/delete/{id}(id=${rucher.id})}">Supprimer</a>
+        <div class="rucher-card" th:each="apiary : ${apiaries}">
+            <h2 th:text="${apiary.name}">Nom de l’apiary</h2>
+            <p><strong>Location :</strong> <span th:text="${apiary.location}">Adresse</span></p>
+            <p><strong>Description :</strong> <span th:text="${apiary.description}">Description</span></p>
+            <div class="card-actions">
+                <a th:href="@{/apiaries/edit/{id}(id=${apiary.id})}">Modifier</a>
+                <a th:href="@{/ruches/{id}(id=${apiary.id})}">Voir les hives</a>
+                <a th:href="@{/ruches/new/{apiaryId}(apiaryId=${apiary.id})}">Ajouter des hives</a>
+                <a th:href="@{/ruches/delete/{id}(id=${apiary.id})}">Supprimer</a>
+            </div>
         </div>
     </div>
-</div>
-
 </main>
+
 <script>
-    // Fonction pour charger dynamiquement le fichier CSS du thème clair
     function loadLightTheme() {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
         link.href = '/theme.css';
-        link.id = 'light-theme-stylesheet'; // utile pour le retirer si besoin
+        link.id = 'light-theme-stylesheet';
         document.head.appendChild(link);
-    }
+    }   
 
-    // Appliquer le thème clair si choisi précédemment
     const isLightMode = localStorage.getItem('theme') === 'light';
     if (isLightMode) {
         document.body.classList.add('light-mode');
@@ -76,5 +67,4 @@
 </script>
 
 </body>
-</html>
 </html>

@@ -3,7 +3,7 @@ package com.example.RucheCo.model;
 import java.time.LocalDateTime;
 import java.util.List;
 
-public class Apiculteur {
+public class Beekeepers {
     private String id; // L'UID Firebase de l'utilisateur
     private String nom;
     private String prenom;
@@ -11,10 +11,10 @@ public class Apiculteur {
     private String email;
     // Pas besoin de stocker le mot de passe ici si on utilise Firebase Auth
 
-    public Apiculteur() {
+    public Beekeepers() {
     }
 
-    public Apiculteur(String id, String nom, String prenom, String adresse, String email) {
+    public Beekeepers(String id, String nom, String prenom, String adresse, String email) {
         this.id = id;
         this.nom = nom;
         this.prenom = prenom;
